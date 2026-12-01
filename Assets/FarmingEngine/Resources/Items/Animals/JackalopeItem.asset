@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: jackalope_item
   title: Jackalope
-  icon: {fileID: 21300000, guid: c6c499fb49948db40904c99fb48c58a2, type: 3}
+  icon: {fileID: 21300000, guid: 51dcdea4a436e16488a13ce43ab8c175, type: 3}
   desc: A small rabbit.
   groups: []
   craftable: 0
@@ -54,8 +54,8 @@ MonoBehaviour:
   actions:
   - {fileID: 11400000, guid: e2bbf0a54697c0740b3a59dfe56cb7d9, type: 2}
   - {fileID: 11400000, guid: c940e7d1134ced948824248625884a12, type: 2}
-  buy_cost: 5
-  sell_cost: 5
+  buy_cost: 100
+  sell_cost: 100
   container_data: {fileID: 0}
   plant_data: {fileID: 0}
   construction_data: {fileID: 0}
