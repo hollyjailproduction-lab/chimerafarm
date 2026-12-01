@@ -14,46 +14,42 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   lines:
   - speaker_name: Wizzy
-    text: Ah, you finally wake up my dear
+    text: Ah, akhirnya kamu bangun juga
     portrait: {fileID: 21300000, guid: f1e613fcd198012459a5ae02e6cc9391, type: 3}
   - speaker_name: Wizzy
     text: 'Hellow! Over here! '
     portrait: {fileID: 21300000, guid: af935127c59fd3c4eb72e06cf12ad2c4, type: 3}
-  - speaker_name: MC
-    text: Who are you? And where am i?
-    portrait: {fileID: 21300000, guid: ae5d220b434257247ac1efb50f7edd86, type: 3}
   - speaker_name: Wizzy
-    text: Now, now, stop those eyes from spinning, I know you have a million questions,
-      but let's tackle them one by one, okay?
+    text: Ok ok aku tau kamu punya banyak pertaanyaan, tapi biarkan aku menjawab
+      satu per satu, okay?
     portrait: {fileID: 21300000, guid: af935127c59fd3c4eb72e06cf12ad2c4, type: 3}
   - speaker_name: Wizzy
-    text: "The long and short of it? You\u2019ve been cast out."
+    text: Yah intinya kamu di asingkan
     portrait: {fileID: 21300000, guid: af935127c59fd3c4eb72e06cf12ad2c4, type: 3}
   - speaker_name: Wizzy
-    text: " Honestly, because of your antics, I\u2019ve had to pull quite a few strings
-      with those stuffy magic federations and the church councils..."
+    text: Gara gara perbuatanmu aku jadi harus repot repot berurusan dengan federasi
+      sihir dan dewan gereja
     portrait: {fileID: 21300000, guid: af935127c59fd3c4eb72e06cf12ad2c4, type: 3}
   - speaker_name: Wizzy
-    text: "So, you\u2019d better be grateful for my help, wouldn\u2019t you? Hahaha...
-      ha..ha!"
+    text: "Pastikan kamu berterimakasih kepadaku ya. Hahaha\u2026ha..ha"
     portrait: {fileID: 21300000, guid: f1e613fcd198012459a5ae02e6cc9391, type: 3}
   - speaker_name: Wizzy
     text: Ehm
     portrait: {fileID: 21300000, guid: af935127c59fd3c4eb72e06cf12ad2c4, type: 3}
   - speaker_name: Wizzy
-    text: "But don't look so worried, I\u2019m the one who picked this place. "
+    text: Tapi tenang saja, aku yang memilih tempat ini
     portrait: {fileID: 21300000, guid: af935127c59fd3c4eb72e06cf12ad2c4, type: 3}
   - speaker_name: Wizzy
-    text: "It\u2019s hidden well beyond the meddling sight of the federations and
-      those church authorities, so you can be as reckless as you like here without
-      fear"
+    text: Tempat ini seharusnya diluar pantauan federasi sihir dan dewan gereja.
+      Jadi harusnya kamu aman melakukan apapun
     portrait: {fileID: 21300000, guid: af935127c59fd3c4eb72e06cf12ad2c4, type: 3}
   - speaker_name: Wizzy
-    text: Oh! I almost forgot the introduction! Before we go any further, you can
-      call me Wuzzy
+    text: oh ya aku lupa perkenalan
     portrait: {fileID: 21300000, guid: af935127c59fd3c4eb72e06cf12ad2c4, type: 3}
   - speaker_name: Wizzy
-    text: "I\u2019m your supervisor here. Well, strictly speaking, I\u2019m more
-      like a senior to you, but I\u2019ve named this little device Wuzzy, so just
-      stick with that, alright?"
+    text: Sebelumnya perkenalkan namaku Wuzzy dan aku disini adalah pengawasmu
+    portrait: {fileID: 21300000, guid: af935127c59fd3c4eb72e06cf12ad2c4, type: 3}
+  - speaker_name: Wizzy
+    text: Yah sebenernya aku ini senior mu sih, tapi device ini kuberi nama Wuzzy,
+      jadi panggil aku wuzzy saja OK
     portrait: {fileID: 21300000, guid: af935127c59fd3c4eb72e06cf12ad2c4, type: 3}

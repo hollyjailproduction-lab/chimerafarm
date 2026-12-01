@@ -42,39 +42,41 @@ namespace FarmingEngine {
                 OpenShop(character);
         }
 
-                public void OpenShop(PlayerCharacter player)
+        public void OpenShop(PlayerCharacter player)
         {
             TutorialManager tm = TutorialManager.Get();
 
-            // ===== 1. CEK APAKAH TOKO DIKUNCI =====
+            // 1. CEK APAKAH TOKO DIKUNCI
             if (tm != null && !tm.is_tutorial_completed && !(is_wizzy && tm.IsTutorialShopStepActive()))
             {
-                // Fokuskan kamera ke NPC (mungkin perlu dinaikkan Y-nya)
+                // Fokuskan kamera ke NPC
                 TheCamera.Get()?.FocusOn(transform, camera_local_offset, camera_look_height);
                 
                 if (tm.dialog_shop_locked != null)
                 {
-                    // Tampilkan dialog, LALU kembalikan kamera ke player setelah dialog ditutup
+                    // Tampilkan dialog, LALU matikan mode fokus kamera
                     DialoguePanel.Get()?.Show(tm.dialog_shop_locked, () => {
-                        TheCamera.Get()?.FocusOn(player.transform, Vector3.zero, 0f); 
+                        
+                        // --- PERBAIKAN DI SINI ---
+                        if (TheCamera.Get() != null)
+                        {
+                            TheCamera.Get().StopFocus(); // Matikan mode fokus
+                            TheCamera.Get().MoveToTarget(player.transform.position); // Kembalikan ke player
+                        }
+                        // -------------------------
                     });
                 }
                 else
                 {
                     // Jika dialog kosong, langsung kembalikan kamera
-                    TheCamera.Get()?.FocusOn(player.transform, Vector3.zero, 0f);
+                    if (TheCamera.Get() != null)
+                    {
+                        TheCamera.Get().StopFocus();
+                        TheCamera.Get().MoveToTarget(player.transform.position);
+                    }
                 }
                 
                 return; // Berhenti di sini, toko tidak dibuka
-            }
-
-            // ===== 2. JIKA AMAN, BARU BUKA TOKO =====
-            TheCamera.Get()?.FocusOn(transform, camera_local_offset, camera_look_height);
-
-            if (tm != null && is_wizzy && tm.IsTutorialShopStepActive())
-            {
-                tm.StartShopTutorial(player, () => ActuallyOpenShop(player));
-                return;
             }
 
             // Logika normal

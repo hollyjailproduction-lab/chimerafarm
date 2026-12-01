@@ -24,6 +24,9 @@ EditorBuildSettings:
     path: Assets/FarmingEngine/Scenes/Mine.unity
     guid: 15fe76674dc83bd4996b932a67120c3f
   - enabled: 1
+    path: Assets/FarmingEngine/Scenes/ChimeraFarm2.unity
+    guid: b779a54f52a983b46b2f4dc5a6ad5682
+  - enabled: 1
     path: Assets/FarmingEngine/Scenes/ChimeraFarm1.unity
     guid: 2338777fd53bbcd4caa3f3f244ce6f53
   - enabled: 1
