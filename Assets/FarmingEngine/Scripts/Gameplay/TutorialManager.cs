@@ -143,17 +143,23 @@ namespace FarmingEngine
             StartPickupStep();
         }
 
-        private void StartPickupStep()
+                private void StartPickupStep()
         {
-            // Ambil referensi awal (untuk dinyalakan di awal)
+            // (Kode indikator lama biarkan sama)
             GameObject pacul_ind = TutorialSceneRefs.Get()?.pacul_indicator;
             GameObject siram_ind = TutorialSceneRefs.Get()?.siram_indicator;
-
-            // Gunakan pengecekan if biasa, JANGAN pakai ?. untuk Unity Object
             if (pacul_ind != null) pacul_ind.SetActive(true);
             if (siram_ind != null) siram_ind.SetActive(true);
 
             PlayerCharacter player = PlayerCharacter.GetFirst();
+
+            // Cari objek Selectable untuk Pacul dan Penyiram di scene
+            Selectable pacul_obj = FindSelectableByItemId(pacul_item.id);
+            Selectable siram_obj = FindSelectableByItemId(siram_item.id);
+
+            // Nyalakan Outline
+            if (pacul_obj != null) pacul_obj.SetHover(true);
+            if (siram_obj != null) siram_obj.SetHover(true);
 
             TutorialQuestTracker.Get()?.ShowUntil(
                 () => player.InventoryData.HasItem(pacul_item.id) && player.InventoryData.HasItem(siram_item.id),
@@ -161,18 +167,17 @@ namespace FarmingEngine
                 () =>
                 {
                     int count = 0;
-
-                    // AMBIL ULANG REFERENSI DI DALAM LAMBDA
-                    // Ini penting agar jika scene berganti, kita mencari objek yang baru
                     GameObject current_pacul_ind = TutorialSceneRefs.Get()?.pacul_indicator;
                     GameObject current_siram_ind = TutorialSceneRefs.Get()?.siram_indicator;
 
                     if (player.InventoryData.HasItem(pacul_item.id)) 
                     { 
                         count++; 
-                        // Pengecekan if biasa (bukan ?.) dan cek activeSelf agar tidak error
                         if (current_pacul_ind != null && current_pacul_ind.activeSelf) 
                             current_pacul_ind.SetActive(false); 
+                            
+                        // MATIKAN OUTLINE JIKA SUDAH DIAMBIL
+                        if (pacul_obj != null) pacul_obj.SetHover(false); 
                     }
                     
                     if (player.InventoryData.HasItem(siram_item.id)) 
@@ -180,11 +185,26 @@ namespace FarmingEngine
                         count++; 
                         if (current_siram_ind != null && current_siram_ind.activeSelf) 
                             current_siram_ind.SetActive(false); 
+                            
+                        // MATIKAN OUTLINE JIKA SUDAH DIAMBIL
+                        if (siram_obj != null) siram_obj.SetHover(false);
                     }
                     
                     return $"Ambil peralatan untuk bertani ({count}/2)";
                 }
             );
+        }
+
+        private Selectable FindSelectableByItemId(string item_id)
+        {
+            // Mencari di semua objek Selectable di scene
+            foreach (Selectable sel in Selectable.GetAllActive())
+            {
+                Item item = sel.GetComponent<Item>();
+                if (item != null && item.data != null && item.data.id == item_id)
+                    return sel;
+            }
+            return null;
         }
         private void OnItemsPickedUp()
         {
@@ -223,17 +243,25 @@ namespace FarmingEngine
             DialoguePanel.Get()?.Show(wuzzy_go_to_well, OnGoToWellDialogueEnd);
         }
 
-        private void OnGoToWellDialogueEnd()
+                private void OnGoToWellDialogueEnd()
         {
             PlayerCharacter player = PlayerCharacter.GetFirst();
             Selectable well = TutorialSceneRefs.Get()?.well_selectable;
             if (well == null) return;
 
             TutorialArrow.Get()?.PointTo(player, well.transform);
+            
+            // NYALAKAN OUTLINE SUMUR
+            well.SetHover(true); 
 
             TutorialQuestTracker.Get()?.ShowUntil(
                 () => well.IsInUseRange(player),
-                OnArrivedAtWell,
+                () => {
+                    TutorialArrow.Get()?.Clear();
+                    // MATIKAN OUTLINE SETELAH SAMPAI
+                    well.SetHover(false); 
+                    OnArrivedAtWell();
+                },
                 () => "Pergi ke sumur"
             );
         }
@@ -257,8 +285,8 @@ namespace FarmingEngine
 
         private void OnWaterFilled()
         {
-            Debug.Log("OnWaterFilled() dipanggil -> lanjut ke StartGardenGateStep");
-            DialoguePanel.Get()?.Show(wuzzy_step6_start, StartGardenGateStep); // BARU, lanjut ke gate
+            Debug.Log("OnWaterFilled() dipanggil -> lanjut ke StartGoToGardenStep");
+            DialoguePanel.Get()?.Show(wuzzy_step6_start, StartGoToGardenStep); 
         }
 
         private void OnStep6Start()
@@ -276,63 +304,46 @@ namespace FarmingEngine
             }
             return -1;
         }
-
-        private void StartGardenGateStep()
+        
+        private void StartGoToGardenStep()
         {
-            Debug.Log("StartGardenGateStep() dipanggil");
-
-            PlayerCharacter player = PlayerCharacter.GetFirst();
-            Debug.Log("player = " + player);
-            Debug.Log("TutorialSceneRefs.Get() = " + TutorialSceneRefs.Get());
-
-            Selectable gate = TutorialSceneRefs.Get()?.garden_gate_selectable;
-            Debug.Log("gate = " + gate);
-
-            if (gate == null)
-            {
-                Debug.Log("GATE NULL, berhenti di sini");
-                return;
-            }
-
-            TutorialArrow.Get()?.PointTo(player, gate.transform);
-
-            TutorialQuestTracker.Get()?.ShowUntil(
-                () => {
-                    bool in_range = gate.IsInUseRange(player);
-                    return in_range;
-                },
-                OnArrivedAtGate,
-                () => "Pergi ke pagar kebun"
-            );
-        }
-
-        private void OnArrivedAtGate()
-        {
-            Debug.Log("OnArrivedAtGate() dipanggil -> cek Zone taman");
-
-            TutorialArrow.Get()?.Clear();
-
             PlayerCharacter player = PlayerCharacter.GetFirst();
             Zone garden = TutorialSceneRefs.Get()?.garden_zone;
-            Debug.Log("garden zone = " + garden);
-
+            
             if (garden == null)
             {
-                Debug.Log("GARDEN ZONE NULL, berhenti di sini");
+                Debug.LogError("Garden Zone NULL! Pastikan sudah di-assign di TutorialSceneRefs.");
                 return;
             }
 
+            // Arahkan panah ke posisi area taman
+            TutorialArrow.Get()?.PointTo(player, garden.transform);
+
+            // --- OPSIONAL: OUTLINE DI AREA TAMAN ---
+            // Jika kamu punya objek visual (misal papan nama atau tanaman) yang ingin di-outline,
+            // pastikan objek itu punya komponen Selectable, lalu panggil SetHover(true).
+            Selectable garden_visual = garden.GetComponentInChildren<Selectable>();
+            if (garden_visual != null) 
+                garden_visual.SetHover(true);
+
             TutorialQuestTracker.Get()?.ShowUntil(
                 () => {
+                    // Cek apakah player sudah masuk ke dalam area taman (tanpa perlu buka pagar)
                     bool inside = garden.IsInsideXZ(player.transform.position);
-                    Debug.Log($"Cek IsInsideXZ: player pos={player.transform.position}, inside={inside}");
                     return inside;
                 },
-                OnEnteredGarden,
-                () => "Klik pagar untuk membuka"
+                () => {
+                    TutorialArrow.Get()?.Clear();
+                    
+                    // Matikan outline taman jika ada
+                    if (garden_visual != null) 
+                        garden_visual.SetHover(false);
+                        
+                    OnEnteredGarden();
+                },
+                () => "Pergi ke area taman"
             );
         }
-
 
         private void OnEnteredGarden()
         {
@@ -558,12 +569,17 @@ private void OnMandrakeHarvested()
                 return;
             }
 
-            TutorialArrow.Get()?.PointTo(player, wizzy_target);
+            //TutorialArrow.Get()?.PointTo(player, wizzy_target);
+            ObjectiveMarker.Instance?.PointTo(wizzy_target);
             is_shop_tutorial_active = true;
 
             TutorialQuestTracker.Get()?.ShowUntil(
                 () => !is_shop_tutorial_active,
-                () => { TutorialArrow.Get()?.Clear(); },
+                //() => { TutorialArrow.Get()?.Clear(); },
+                () => { 
+                    // GANTI CLEAR
+                    ObjectiveMarker.Instance?.Clear(); 
+                },
                 () => "Pergi ke toko Wizzy"
             );
         }

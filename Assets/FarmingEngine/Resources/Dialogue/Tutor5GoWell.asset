@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   lines:
   - speaker_name: Wizzy
-    text: Nice, sekarang kita perlu mengisi air dari sumur disana
+    text_key: Tutor5GoWellL1
     portrait: {fileID: 21300000, guid: f1e613fcd198012459a5ae02e6cc9391, type: 3}
   - speaker_name: Wizzy
-    text: Daripada kita bolak balik kan? mending isi sekarang dulu
+    text_key: Tutor5GoWellL1
     portrait: {fileID: 21300000, guid: af935127c59fd3c4eb72e06cf12ad2c4, type: 3}

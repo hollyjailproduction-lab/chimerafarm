@@ -182,8 +182,10 @@ private void PositionSlotsManually()
     // Set tinggi Content (jangan ubah lebar karena sudah diatur oleh anchor stretch)
     contentRT.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, 400f);
 }
-        private bool CanSell(ItemData item)
+                private bool CanSell(ItemData item)
         {
+            if (item == null) return false;
+            if (item.sell_cost <= 0) return false;
             return sell_group == null || item.HasGroup(sell_group);
         }
 
@@ -234,6 +236,8 @@ private void PositionSlotsManually()
                     if (idata == null) continue;
 
                     bool can_sell = CanSell(idata);
+                    if (!can_sell) continue;
+
                     ShopSlot slot = Instantiate(slot_prefab, slot_container);
                     slot.SetSellSlot(idata, idata.sell_cost, item.quantity, can_sell);
                     RegisterSlot(slot, index);

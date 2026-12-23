@@ -1,0 +1,65 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: UI Shared Data
+  m_EditorClassIdentifier: 
+  m_TableCollectionName: UI
+  m_TableCollectionNameGuidString: 9ab4ddac05d4bdd46ae930d600794c78
+  m_Entries:
+  - m_Id: 22874677248
+    m_Key: SettingTxt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2167695062589440
+    m_Key: LanguageTxt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2168483864371200
+    m_Key: ConfirmSellTxt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2177307790794752
+    m_Key: Yes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2177322122731520
+    m_Key: No
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2219268862107648
+    m_Key: PauseTxt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2219486894612480
+    m_Key: SaveTxt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2219606038011904
+    m_Key: ExitMainTxt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2219785956876288
+    m_Key: ExitDesktop
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 292141704453816423
+  references:
+    version: 2
+    RefIds:
+    - rid: 292141704453816423
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables,
+        asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1797393902544

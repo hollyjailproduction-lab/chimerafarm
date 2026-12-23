@@ -215,7 +215,12 @@ namespace FarmingEngine
 
             //Rotate
             add_rotate = 0f;
-            add_rotate += controls.GetRotateCam() * rotate_speed;
+              if (Input.GetMouseButton(1)) // 1 = Klik Kanan
+            {
+                // Mouse X mengukur pergerakan mouse ke kiri/kanan
+                add_rotate += Input.GetAxis("Mouse X") * rotate_speed; 
+            }
+            //add_rotate += controls.GetRotateCam() * rotate_speed;
             add_rotate += mouse.GetTouchRotate() * rotate_speed_touch;
 
             //Zoom 

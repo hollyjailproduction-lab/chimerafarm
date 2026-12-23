@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: Localization-Asset-Tables-Indonesian (id)
+  m_EditorClassIdentifier: 
+  m_GroupName: Localization-Asset-Tables-Indonesian (id)
+  m_GUID: cde7182ce241e3846ab3ea2016b42aee
+  m_SerializeEntries:
+  - m_GUID: 6fe43de9131a2234cbe9d4efa43ff48c
+    m_Address: Fonts_id
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-id
+    - Preload
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 1
+  m_Settings: {fileID: 11400000, guid: d05cdec366e6738438e36a72a2186965, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 5f53b745a312e194895280867c82addb, type: 2}
+    - {fileID: 11400000, guid: 47f980242a0fd56499629ad5939bb7fc, type: 2}
+    - {fileID: 11400000, guid: d1ec60b689447ac4d926a945ee3fa1ce, type: 2}

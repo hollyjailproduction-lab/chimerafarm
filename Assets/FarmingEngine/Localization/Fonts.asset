@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4db626ad063b13545924a9839ac5fa83, type: 3}
+  m_Name: Fonts
+  m_EditorClassIdentifier: 
+  m_SharedTableData: {fileID: 11400000, guid: 1ef584569460b3e4ab59d0e9b1ed987a, type: 2}
+  m_Tables:
+  - {fileID: 11400000, guid: 6fe43de9131a2234cbe9d4efa43ff48c, type: 2}
+  - {fileID: 11400000, guid: 159dcc0310e584642a25ddb852a5ffb7, type: 2}
+  - {fileID: 11400000, guid: 0235dd28c138f9943b4892f5fe45374b, type: 2}
+  - {fileID: 11400000, guid: 15640bf2ab6bcf940a8027bc8e400c68, type: 2}
+  m_Extensions: []
+  m_Group: Asset Table
+  references:
+    version: 2
+    RefIds: []

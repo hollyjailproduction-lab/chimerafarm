@@ -1,37 +1,47 @@
-﻿using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
+﻿using UnityEngine;
+using FarmingEngine;
 
-namespace FarmingEngine
+[CreateAssetMenu(fileName = "Action", menuName = "FarmingEngine/Actions/FillProvider", order = 50)]
+public class ActionFillProvider : MAction
 {
-    /// <summary>
-    /// Fill a jug with item from item provider
-    /// </summary>
-    
-    [CreateAssetMenu(fileName = "Action", menuName = "FarmingEngine/Actions/FillProvider", order = 50)]
-    public class ActionFillProvider : MAction
+    public ItemData filled_item;
+
+    public override void DoAction(PlayerCharacter character, ItemSlot slot, Selectable select)
     {
-        public ItemData filled_item;
+        if (!select.HasGroup(merge_target)) return;
 
-        public override void DoAction(PlayerCharacter character, ItemSlot slot, Selectable select)
+        ItemProvider provider = select.GetComponent<ItemProvider>();
+        ItemData trigger_item = slot.GetItem();
+        if (provider == null || trigger_item == null || filled_item == null) return;
+        if (!provider.HasItem()) return;
+
+        // 1. Cek EquipData dulu
+        InventoryItemData equipped = character.EquipData.GetEquippedItem(EquipSlot.Hand);
+        if (equipped != null && equipped.item_id == trigger_item.id)
         {
-            if (select.HasGroup(merge_target))
-            {
-                ItemProvider provider = select.GetComponent<ItemProvider>();
-                InventoryData inventory = slot.GetInventory();
-
-                provider.RemoveItem();
-                provider.PlayTakeSound();
-                inventory.RemoveItemAt(slot.index, 1);
-                character.Inventory.GainItem(inventory, filled_item, 1);
-            }
+            provider.RemoveItem();
+            provider.PlayTakeSound();
+            character.EquipData.UnequipItem(EquipSlot.Hand);
+            character.EquipData.EquipItem(EquipSlot.Hand, filled_item.id, equipped.durability, equipped.uid);
+            return;
         }
 
-        public override bool CanDoAction(PlayerCharacter character, ItemSlot slot, Selectable select)
+        // 2. Fallback inventory
+        InventoryData inventory = slot.GetInventory();
+        InventoryItemData inv_item = slot.GetInventoryItem();
+
+        if (inventory != null && inv_item != null && inv_item.item_id == trigger_item.id)
         {
-            ItemProvider provider = select != null ? select.GetComponent<ItemProvider>() : null;
-            return provider != null && provider.HasItem();
+            provider.RemoveItem();
+            provider.PlayTakeSound();
+            inventory.RemoveItemAt(slot.index, 1);
+            character.Inventory.GainItem(inventory, filled_item, 1);
         }
     }
 
+    public override bool CanDoAction(PlayerCharacter character, ItemSlot slot, Selectable select)
+    {
+        ItemProvider provider = select != null ? select.GetComponent<ItemProvider>() : null;
+        return provider != null && provider.HasItem();
+    }
 }

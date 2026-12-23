@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   lines:
   - speaker_name: Wizzy
-    text: Nice, sekarang siram tanaman ini dengan air yang baru saja kamu ambil
+    text_key: Tutor6AbisNanemL1
     portrait: {fileID: 21300000, guid: f1e613fcd198012459a5ae02e6cc9391, type: 3}

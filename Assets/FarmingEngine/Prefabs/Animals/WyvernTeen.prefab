@@ -233,7 +233,7 @@ MonoBehaviour:
   detect_range: 5
   time_type: 0
   eat: 1
-  eat_food_group: {fileID: 11400000, guid: 98f45e4dc0169054dba81a884451b86f, type: 2}
+  eat_food_group: {fileID: 11400000, guid: 71157368807db32419c6c6065b17a73a, type: 2}
   eat_range: 1
   eat_interval_time: 12
   item_produce: {fileID: 0}

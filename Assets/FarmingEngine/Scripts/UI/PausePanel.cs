@@ -107,6 +107,18 @@ namespace FarmingEngine
             PlayerData.Get().master_volume = PlayerData.Get().master_volume > 0.1f ? 0f : 1f;
             TheAudio.Get().RefreshVolume();
         }
+        public void OnClickOpenSettings()
+        {
+            // Panggil SettingsPanel untuk muncul
+            if (SettingsPanel.Get() != null)
+            {
+                SettingsPanel.Get().Show();
+            }
+            else
+            {
+                Debug.LogError("SettingsPanel tidak ditemukan di scene!");
+            }
+        }
 
         public static PausePanel Get()
         {

@@ -1,0 +1,189 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: Dialogue Shared Data
+  m_EditorClassIdentifier: 
+  m_TableCollectionName: Dialogue
+  m_TableCollectionNameGuidString: 73a1b1f8ebe528a4bab6e8999cdc3a9b
+  m_Entries:
+  - m_Id: 11416072347648
+    m_Key: WizzyShop
+    m_Metadata:
+      m_Items: []
+  - m_Id: 346488398929920
+    m_Key: WizzyShopUnlocked
+    m_Metadata:
+      m_Items: []
+  - m_Id: 349196233203712
+    m_Key: Tutor1L1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 349350260629504
+    m_Key: Tutor1L2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 349464073068544
+    m_Key: Tutor1L3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 349484503523328
+    m_Key: Tutor1L4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 349845414993920
+    m_Key: Tutor1L5
+    m_Metadata:
+      m_Items: []
+  - m_Id: 349964126380032
+    m_Key: Tutor1L6
+    m_Metadata:
+      m_Items: []
+  - m_Id: 349965879599104
+    m_Key: Tutor1L7
+    m_Metadata:
+      m_Items: []
+  - m_Id: 349968836583424
+    m_Key: Tutor1L8
+    m_Metadata:
+      m_Items: []
+  - m_Id: 351044465844224
+    m_Key: Tutor1L9
+    m_Metadata:
+      m_Items: []
+  - m_Id: 351062392299520
+    m_Key: Tutor1L10
+    m_Metadata:
+      m_Items: []
+  - m_Id: 351077592457216
+    m_Key: Tutor1L11
+    m_Metadata:
+      m_Items: []
+  - m_Id: 351094738771968
+    m_Key: Tutor2MoveStartL1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 351625800572928
+    m_Key: Tutor2MoveStartL2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 351879304306688
+    m_Key: Tutor2MoveEndL1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 351971709018112
+    m_Key: Tutor2MoveEndL2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 352012733505536
+    m_Key: Tutor2MoveEndL3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 353848852996096
+    m_Key: Tutor4BeforePickL1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 353960467619840
+    m_Key: Tutor4BeforePickL2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 353971964207104
+    m_Key: Tutor4BeforePickL3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 356921457500160
+    m_Key: Tutor4BeforePickL4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 356991787589632
+    m_Key: Tutor4AfterPickL1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 357548745023488
+    m_Key: Tutor4AfterPickL2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 357880988426240
+    m_Key: Tutor5GoWellL1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358066003369984
+    m_Key: Tutor5GoWellL2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358779248959488
+    m_Key: Tutor5ClickWellL1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 360949969051648
+    m_Key: Tutor6GoFieldL1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 361013449842688
+    m_Key: Tutor6GoFieldL2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 361024384393216
+    m_Key: Tutor6GoFieldL3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 361035650293760
+    m_Key: Tutor6GoFieldL4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 362278049275904
+    m_Key: Tutor6MasukL1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 362541279600640
+    m_Key: Tutor6UdahPaculL1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 362697525813248
+    m_Key: Tutor6AbisNanemL1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363804050317312
+    m_Key: Tutor6AfterWaterL1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363919859245056
+    m_Key: Tutor6AfterWaterL2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 364178622636032
+    m_Key: Tutor7StartPanen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365117546946560
+    m_Key: Tutor7GoShopL1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365167618547712
+    m_Key: Tutor7GoShopL2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365852917489664
+    m_Key: TutorSelese
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 292141704453816344
+  references:
+    version: 2
+    RefIds:
+    - rid: 292141704453816344
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables,
+        asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1797391162042

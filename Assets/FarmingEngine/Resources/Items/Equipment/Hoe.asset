@@ -59,8 +59,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 15af810dc6fe6b746b53fcc59374e103, type: 2}
   - {fileID: 11400000, guid: d2e00df561181024d9d85af8d6b9c5bc, type: 2}
   - {fileID: 11400000, guid: 7da239879730c5549a56842ac72bb0a4, type: 2}
-  buy_cost: 1
-  sell_cost: 1
+  buy_cost: 0
+  sell_cost: 0
   container_data: {fileID: 0}
   plant_data: {fileID: 0}
   construction_data: {fileID: 0}

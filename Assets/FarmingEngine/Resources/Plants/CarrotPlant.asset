@@ -25,9 +25,12 @@ MonoBehaviour:
   craft_items: []
   craft_fillers: []
   craft_requirements: []
+  craft_xp: 0
+  craft_xp_type: 
   craft_sound: {fileID: 8300000, guid: a959259a1dc64384291aa531cc0f73b1, type: 3}
   plant_prefab: {fileID: 4938540728644661369, guid: 3e6f564463644149834e5558a3faf6b0,
     type: 3}
   growth_stage_prefabs:
   - {fileID: 4938540728644661369, guid: 3e6f564463644149834e5558a3faf6b0, type: 3}
   - {fileID: 4938540728644661369, guid: 052279c798b54f93a9e79beccad50d57, type: 3}
+  - {fileID: 4938540728644661369, guid: 911d7aa60e41a09468c14663b6b54718, type: 3}

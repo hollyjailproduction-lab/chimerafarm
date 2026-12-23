@@ -116,6 +116,7 @@ namespace FarmingEngine
                 {
                     float vol = channels_volume.ContainsKey(pair.Key) ? channels_volume[pair.Key] : 0.4f;
                     pair.Value.volume = vol * PlayerData.Get().music_volume;
+                    Debug.Log($"Musik Channel {pair.Key} di-set ke volume: {pair.Value.volume}"); 
                 }
             }
         }

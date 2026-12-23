@@ -32,5 +32,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/FarmingEngine/Scenes/RumahChimera.unity
     guid: d18cebef456cf3a4fb134725f109dd5d
-  m_configObjects: {}
+  m_configObjects:
+    com.unity.addressableassets: {fileID: 11400000, guid: c7a956ca5a1913d468fc3d71f886e201,
+      type: 2}
+    com.unity.localization.settings: {fileID: 11400000, guid: c87f78ba0e3acd946aae135a878e45b4,
+      type: 2}
   m_UseUCBPForAssetBundles: 0

@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: Localization-Assets-Shared
+  m_EditorClassIdentifier: 
+  m_GroupName: Localization-Assets-Shared
+  m_GUID: 89918f2829923334fbb75851852bb386
+  m_SerializeEntries:
+  - m_GUID: 1ef584569460b3e4ab59d0e9b1ed987a
+    m_Address: Assets/FarmingEngine/Localization/Fonts Shared Data.asset
+    m_ReadOnly: 1
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 73a1b1f8ebe528a4bab6e8999cdc3a9b
+    m_Address: Assets/FarmingEngine/Localization/UI Shared Data.asset
+    m_ReadOnly: 1
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9ab4ddac05d4bdd46ae930d600794c78
+    m_Address: Assets/FarmingEngine/Localization/New Table Shared Data.asset
+    m_ReadOnly: 1
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e5f870a6b0b4d4746ac064859a357f7a
+    m_Address: IrishGrover-Regular SDF
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en-US
+    - Locale-es-ES
+    - Locale-id
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 1
+  m_Settings: {fileID: 11400000, guid: d05cdec366e6738438e36a72a2186965, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 42701cc2487e7454fa4117245a657b7a, type: 2}
+    - {fileID: 11400000, guid: 47d1b084db8e47443af8029df837233c, type: 2}
+    - {fileID: 11400000, guid: 3800d947ff9622d439f0fd64427c0172, type: 2}

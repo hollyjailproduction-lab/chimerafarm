@@ -7,7 +7,7 @@ namespace FarmingEngine
     {
         public string speaker_name;
         [TextArea(2, 4)]
-        public string text;
+        public string text_key;
         public Sprite portrait; // opsional
     }
 

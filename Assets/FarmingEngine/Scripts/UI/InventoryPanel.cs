@@ -55,13 +55,21 @@ namespace FarmingEngine
                         SetPlayer(player);
                         Show(true);
 
+                        InventoryData inv = player.InventoryData;
+                        if (inv != null)
+                            inv.UnreserveAll(); // bersihkan sisa reserved lama
+
                         InventoryItemData equipped_hand = player.EquipData.GetEquippedItem(EquipSlot.Hand);
                         if (equipped_hand != null)
                         {
-                            int saved_slot = PlayerData.Get().GetCustomInt("hand_slot_idx_" + player.player_id);
+                            string key = "hand_slot_idx_" + player.player_id;
                             ItemData equipped_data = ItemData.Get(equipped_hand.item_id);
-                            if (equipped_data != null)
-                                RestoreActiveHandSlot(saved_slot, equipped_data); // ganti di sini
+                            if (equipped_data != null && PlayerData.Get().HasCustomInt(key))
+                            {
+                                int saved_slot = PlayerData.Get().GetCustomInt(key);
+                                if (inv != null && saved_slot >= 0 && saved_slot < inv.size && inv.GetInventoryItem(saved_slot) == null)
+                                    RestoreActiveHandSlot(saved_slot, equipped_data);
+                            }
                         }
                     }
                 }

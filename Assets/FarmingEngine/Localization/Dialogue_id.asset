@@ -1,0 +1,189 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Dialogue_id
+  m_EditorClassIdentifier: 
+  m_LocaleId:
+    m_Code: id
+  m_SharedData: {fileID: 11400000, guid: 73a1b1f8ebe528a4bab6e8999cdc3a9b, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 11416072347648
+    m_Localized: Mau beli apa kidz
+    m_Metadata:
+      m_Items: []
+  - m_Id: 346488398929920
+    m_Localized: Selesailan tutorialnya dulu baru kembali ke sini
+    m_Metadata:
+      m_Items: []
+  - m_Id: 349196233203712
+    m_Localized: Oh akhirnya kamu bangun juga
+    m_Metadata:
+      m_Items: []
+  - m_Id: 349350260629504
+    m_Localized: Ok ok aku tau kamu punya banyak pertaanyaan, tapi biarkan aku menjawab
+      satu per satu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 349464073068544
+    m_Localized: Yah intinya kamu di asingkan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 349484503523328
+    m_Localized: Gara gara perbuatanmu aku jadi harus repot repot berurusan dengan
+      federasi sihir dan dewan gereja
+    m_Metadata:
+      m_Items: []
+  - m_Id: 349845414993920
+    m_Localized: "Jadi pastikan kamu berterimakasih kepadaku ya. Hahaha\u2026ha..ha"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 349964126380032
+    m_Localized: Ehm
+    m_Metadata:
+      m_Items: []
+  - m_Id: 349965879599104
+    m_Localized: Tapi tenang saja, aku yang memilih tempat ini
+    m_Metadata:
+      m_Items: []
+  - m_Id: 349968836583424
+    m_Localized: Tempat ini seharusnya diluar pantauan federasi sihir dan dewan gereja.
+      Jadi harusnya kamu aman melakukan apapun
+    m_Metadata:
+      m_Items: []
+  - m_Id: 351044465844224
+    m_Localized: oh ya aku lupa perkenalan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 351062392299520
+    m_Localized: Sebelumnya perkenalkan namaku Wizzy dan aku disini adalah pengawasmu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 351077592457216
+    m_Localized: Yah sebenernya aku ini senior mu sih, tapi device ini kuberi nama
+      Wuzzy, jadi panggil aku wuzzy saja OK
+    m_Metadata:
+      m_Items: []
+  - m_Id: 351094738771968
+    m_Localized: Ok sebelum itu coba bergerak dulu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 351625800572928
+    m_Localized: Aku ingin lihat apakah kamu sudah bisa bergerak
+    m_Metadata:
+      m_Items: []
+  - m_Id: 351879304306688
+    m_Localized: Syukurlah kamu baik baik saja
+    m_Metadata:
+      m_Items: []
+  - m_Id: 351971709018112
+    m_Localized: Kalo begitu ayo kita keluar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 352012733505536
+    m_Localized: Disini pengap banget
+    m_Metadata:
+      m_Items: []
+  - m_Id: 353848852996096
+    m_Localized: Ah segarnya dunia
+    m_Metadata:
+      m_Items: []
+  - m_Id: 353960467619840
+    m_Localized: 'Aku mending seharian disini daripada duduk seharian sambil melihat
+      tumpukan kertas '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 353971964207104
+    m_Localized: Oh ya, untuk sekarang aku akan mengajarimu cara untuk bertani
+    m_Metadata:
+      m_Items: []
+  - m_Id: 356921457500160
+    m_Localized: Aku memberimu pacul dan alat penyiram untukmu, silahkan diambil
+    m_Metadata:
+      m_Items: []
+  - m_Id: 356991787589632
+    m_Localized: Bagus kita sudah siap
+    m_Metadata:
+      m_Items: []
+  - m_Id: 357548745023488
+    m_Localized: Sekarang coba pegang penyiram tanaman yang baru kamu ambil
+    m_Metadata:
+      m_Items: []
+  - m_Id: 357880988426240
+    m_Localized: Sekarang ayo mengambil air ke sumur disana
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358066003369984
+    m_Localized: Daripada kita bolak balik kan, mendinng ambil sekarang dulu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358779248959488
+    m_Localized: Ok sekarang klik sumurnya dan penyirammu akan otomatis penuh
+    m_Metadata:
+      m_Items: []
+  - m_Id: 360949969051648
+    m_Localized: Sekarang kita bisa pergi ke area berkebun
+    m_Metadata:
+      m_Items: []
+  - m_Id: 361013449842688
+    m_Localized: Ha? Kenapa tidak langsung menanam disini?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 361024384393216
+    m_Localized: Yaah ada sedikit masalah sih, kamu gak bakal mau mendengarkan yappinganku
+    m_Metadata:
+      m_Items: []
+  - m_Id: 361035650293760
+    m_Localized: Hanya masalah biologi dan sihir
+    m_Metadata:
+      m_Items: []
+  - m_Id: 362278049275904
+    m_Localized: Nah sekarang kamu keluarkan pacul dan mulailah memacul di area taman
+      ini
+    m_Metadata:
+      m_Items: []
+  - m_Id: 362541279600640
+    m_Localized: Ok, sekarang tanam biji yang kukasih ini
+    m_Metadata:
+      m_Items: []
+  - m_Id: 362697525813248
+    m_Localized: Nah, sekarang siram tanaman ini dengan air yang telah kamu ambil
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363804050317312
+    m_Localized: Ok sekarang aku bakal menumbuhkan biji ini
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363919859245056
+    m_Localized: Sekarang coba kamu panen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 364178622636032
+    m_Localized: Sekarang ayo pergi ke tokoku
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365117546946560
+    m_Localized: Wah sayurnya tampak segar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365167618547712
+    m_Localized: Sekarang coba jual sayurmu dan beli benih di tokoku
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365852917489664
+    m_Localized: Ok sekarang kamu bisa melakukan apa aja
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

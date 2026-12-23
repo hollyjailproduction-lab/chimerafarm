@@ -1095,6 +1095,115 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1525868898}
   m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
+--- !u!1 &928169812
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 928169816}
+  - component: {fileID: 928169815}
+  - component: {fileID: 928169814}
+  - component: {fileID: 928169813}
+  m_Layer: 0
+  m_Name: Plane
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!64 &928169813
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 928169812}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 10209, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!23 &928169814
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 928169812}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 726d81f8e156640438aba5b3ba2ddd7c, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!33 &928169815
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 928169812}
+  m_Mesh: {fileID: 10209, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!4 &928169816
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 928169812}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 6.9113, y: -7.2, z: 5.2811}
+  m_LocalScale: {x: 23.355305, y: 1, z: 23.847536}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &929466711
 GameObject:
   m_ObjectHideFlags: 0
@@ -1591,6 +1700,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: TreeLeafAutumn (2)
+      objectReference: {fileID: 0}
+    - target: {fileID: 7892068906072749908, guid: 55d206cd9baf418b8ac5ced1e7c92c3d,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7892068906072749909, guid: 55d206cd9baf418b8ac5ced1e7c92c3d,
         type: 3}
@@ -2235,6 +2349,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: TreeLeafAutumn (6)
       objectReference: {fileID: 0}
+    - target: {fileID: 7892068906072749908, guid: 55d206cd9baf418b8ac5ced1e7c92c3d,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7892068906072749909, guid: 55d206cd9baf418b8ac5ced1e7c92c3d,
         type: 3}
       propertyPath: m_RootOrder
@@ -2324,6 +2443,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: TreeLeafAutumn (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 7892068906072749908, guid: 55d206cd9baf418b8ac5ced1e7c92c3d,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7892068906072749909, guid: 55d206cd9baf418b8ac5ced1e7c92c3d,
         type: 3}
       propertyPath: m_RootOrder
@@ -2412,6 +2536,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: TreeLeafAutumn (3)
+      objectReference: {fileID: 0}
+    - target: {fileID: 7892068906072749908, guid: 55d206cd9baf418b8ac5ced1e7c92c3d,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7892068906072749909, guid: 55d206cd9baf418b8ac5ced1e7c92c3d,
         type: 3}
@@ -2723,6 +2852,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: TreeLeafAutumn
       objectReference: {fileID: 0}
+    - target: {fileID: 7892068906072749908, guid: 55d206cd9baf418b8ac5ced1e7c92c3d,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7892068906072749909, guid: 55d206cd9baf418b8ac5ced1e7c92c3d,
         type: 3}
       propertyPath: m_RootOrder
@@ -2828,7 +2962,7 @@ MonoBehaviour:
   intro_dialogue: {fileID: 11400000, guid: f8150a4976b5ea549a09bb7fce1e696f, type: 2}
   wuzzy_move_prompt: {fileID: 11400000, guid: d27705752cc53e240b76ee619ad0362b, type: 2}
   wuzzy_after_move: {fileID: 11400000, guid: e05b8431ab88f1d4f81c8c75d0359e2a, type: 2}
-  wasd_icon: {fileID: 21300000, guid: 9878091bee9b8f94ba4dfc671b85c589, type: 3}
+  wasd_icon: {fileID: 21300000, guid: 2097b715f6bd6d64799d26b3dae231e2, type: 3}
   wasd_label: Tekan WASD untuk bergerak
   exit_door_target: {fileID: 1026212476}
   wuzzy_pickup_intro: {fileID: 11400000, guid: 156e1e49c9d603d49b5072474281907e, type: 2}
@@ -2992,6 +3126,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: TreeLeafAutumn (4)
+      objectReference: {fileID: 0}
+    - target: {fileID: 7892068906072749908, guid: 55d206cd9baf418b8ac5ced1e7c92c3d,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7892068906072749909, guid: 55d206cd9baf418b8ac5ced1e7c92c3d,
         type: 3}
@@ -3157,6 +3296,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: TreeLeafAutumn (5)
       objectReference: {fileID: 0}
+    - target: {fileID: 7892068906072749908, guid: 55d206cd9baf418b8ac5ced1e7c92c3d,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7892068906072749909, guid: 55d206cd9baf418b8ac5ced1e7c92c3d,
         type: 3}
       propertyPath: m_RootOrder
@@ -3246,7 +3390,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 4294967295
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &2022755357
 Transform:
   m_ObjectHideFlags: 0
@@ -3577,3 +3721,4 @@ SceneRoots:
   - {fileID: 1026212475}
   - {fileID: 1525868898}
   - {fileID: 1749300452}
+  - {fileID: 928169816}

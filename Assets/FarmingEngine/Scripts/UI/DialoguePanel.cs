@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.Events;
 using TMPro;
+using UnityEngine.Localization.Settings;
 
 namespace FarmingEngine
 {
@@ -10,7 +11,8 @@ namespace FarmingEngine
         public TMP_Text name_text;
         public TMP_Text body_text;
         public Image portrait_image;
-        public Button next_button;
+        
+        // public Button next_button; // <-- BISA DIHAPUS DARI SINI (Opsional)
         public Button panel_click_area;
         public GameObject end_button_container;
 
@@ -25,16 +27,21 @@ namespace FarmingEngine
         {
             base.Awake();
             instance = this;
-            next_button.onClick.AddListener(OnPanelClicked);
-            panel_click_area.onClick.AddListener(OnPanelClicked);
+            
+            // next_button.onClick.AddListener(OnPanelClicked); // <-- HAPUS INI
+            if (panel_click_area != null)
+                panel_click_area.onClick.AddListener(OnPanelClicked);
+                
             if (end_button_container != null)
                 end_button_container.SetActive(false);
         }
 
         public void OnPanelClicked()
         {
+            // Jika tombol end (misal "Buka Toko") sedang muncul, jangan lanjut klik
             if (end_button_container != null && end_button_container.activeSelf)
                 return;
+                
             Next();
         }
 
@@ -49,8 +56,9 @@ namespace FarmingEngine
 
             if (end_button_container != null)
                 end_button_container.SetActive(false);
-            if (next_button != null)
-                next_button.gameObject.SetActive(true);
+                
+            // if (next_button != null)
+            //     next_button.gameObject.SetActive(true); // <-- HAPUS INI
 
             locked_player = PlayerCharacter.GetFirst();
             locked_player?.StopMove();
@@ -63,8 +71,10 @@ namespace FarmingEngine
         private void RefreshLine()
         {
             DialogueLine line = lines[current_index];
+
             if (name_text != null) name_text.text = line.speaker_name;
-            if (body_text != null) body_text.text = line.text;
+            if (body_text != null) body_text.text = GetLocalizedDialogue(line.text_key);
+
             if (portrait_image != null)
             {
                 portrait_image.enabled = line.portrait != null;
@@ -77,8 +87,8 @@ namespace FarmingEngine
             current_index++;
             if (current_index >= lines.Length)
             {
-                if (next_button != null)
-                    next_button.gameObject.SetActive(false);
+                // if (next_button != null)
+                //     next_button.gameObject.SetActive(false); // <-- HAPUS INI
 
                 if (end_button_container != null)
                     end_button_container.SetActive(true);
@@ -87,6 +97,20 @@ namespace FarmingEngine
                 return;
             }
             RefreshLine();
+        }
+
+        private string GetLocalizedDialogue(string key)
+        {
+            if (string.IsNullOrEmpty(key)) return "";
+
+            var table = LocalizationSettings.StringDatabase.GetTable("Dialogue");
+            if (table != null)
+            {
+                var entry = table.GetEntry(key);
+                if (entry != null)
+                    return entry.GetLocalizedString();
+            }
+            return key; // fallback kalau key belum ada
         }
 
         public void OnClickEndAction()

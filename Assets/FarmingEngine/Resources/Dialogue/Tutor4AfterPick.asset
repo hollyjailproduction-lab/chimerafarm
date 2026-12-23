@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   lines:
   - speaker_name: Wizzy
-    text: Nice dah redi
+    text_key: Tutor4AfterPickL1
     portrait: {fileID: 21300000, guid: f1e613fcd198012459a5ae02e6cc9391, type: 3}
   - speaker_name: Wizzy
-    text: Sekarang coba pegang penyiram tanaman yang baru saja kamu ambil
+    text_key: Tutor4AfterPickL2
     portrait: {fileID: 21300000, guid: f1e613fcd198012459a5ae02e6cc9391, type: 3}

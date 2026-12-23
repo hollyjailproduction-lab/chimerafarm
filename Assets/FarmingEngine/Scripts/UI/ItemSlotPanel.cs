@@ -29,6 +29,9 @@ namespace FarmingEngine
         protected int active_plant_slot = -1;
         protected ItemData active_hand_item = null;
 
+        private float last_click_time = -1f;
+        private int last_click_slot = -1;
+
         private static List<ItemSlotPanel> slot_panels = new List<ItemSlotPanel>();
 
         protected override void Awake()
@@ -97,30 +100,37 @@ namespace FarmingEngine
                     ItemSlot slot = (ItemSlot) slots[i];
 
                     //Slot ini lagi jadi hand tool aktif -> selalu baca ulang dari EquipData (auto-sync, misal abis di-fill)
-                    if (i == active_hand_slot)
+                if (i == active_hand_slot)
+                {
+                    InventoryItemData equipped_now = current_player?.EquipData.GetEquippedItem(EquipSlot.Hand);
+                    ItemData equipped_data_now = ItemData.Get(equipped_now?.item_id);
+
+                    if (equipped_data_now != null)
                     {
-                        InventoryItemData equipped_now = current_player?.EquipData.GetEquippedItem(EquipSlot.Hand);
-                        ItemData equipped_data_now = ItemData.Get(equipped_now?.item_id);
+                        InventoryItemData hand_data = inventory.GetInventoryItem(i);
 
-                        if (equipped_data_now != null)
+                        if (hand_data != null && hand_data.quantity > 0 && hand_data.item_id != equipped_now.item_id)
                         {
-                            active_hand_item = equipped_data_now;
-                            
-                            // UBAH NAMA VARIABELNYA JADI 'hand_data'
-                            InventoryItemData hand_data = inventory.GetInventoryItem(i);
-                            int sisa_quantity = hand_data != null ? hand_data.quantity : 0;
-                            
-                            int total_quantity = 1 + sisa_quantity; 
-
-                            slot.SetSlot(active_hand_item, total_quantity, true);
-                            continue;
-                        }
-                        else
-                        {
+                            // Jangan biarkan slot reserved nyangkut
+                            inventory.UnreserveSlot(i);
                             active_hand_slot = -1;
                             active_hand_item = null;
                         }
+                        else
+                        {
+                            active_hand_item = equipped_data_now;
+                            bool hand_selected = selected_slot < 0 || selected_slot == i;
+                            slot.SetSlot(active_hand_item, 1, hand_selected);
+                            continue;
+                        }
                     }
+                    else
+                    {
+                        if (i >= 0) inventory.UnreserveSlot(i);
+                        active_hand_slot = -1;
+                        active_hand_item = null;
+                    }
+                }
 
                     InventoryItemData invdata = inventory.GetInventoryItem(i);
                     ItemData idata = ItemData.Get(invdata?.item_id);
@@ -166,14 +176,23 @@ namespace FarmingEngine
 
         private void OnClick(UISlot uislot)
         {
+            if (uislot == null) return;
+            if (DialoguePanel.Get() != null && DialoguePanel.Get().IsVisible())
+            return;
+            int slot = uislot.index;
+
+            // Cegah 1 klik memicu equip+unequip beruntun
+            if (slot == last_click_slot && Time.unscaledTime - last_click_time < 0.15f)
+                return;
+            last_click_slot = slot;
+            last_click_time = Time.unscaledTime;
+
             if (uislot != null)
             {
                 //Cancel right click and action selector
                 int previous_right_select = selected_right_slot;
                 ActionSelectorUI.Get(GetPlayerID()).Hide();
                 selected_right_slot = -1;
-
-                int slot = uislot.index;
 
                 if (active_plant_slot >= 0 && slot != active_plant_slot)
                 {
@@ -183,18 +202,46 @@ namespace FarmingEngine
 
                 ItemSlot selslot = GetSelectedSlotInAllPanels();
 
-                //Klik ulang di slot yang lagi jadi hand tool aktif -> unequip
+                ItemSlot islot = uislot as ItemSlot;
+                ItemData clicked_data = islot?.GetItem();
+
+                // Jika yang diklik adalah item yang bisa di-equip ke Hand,
+                // jangan izinkan merge/swap; batalkan seleksi lalu proses equip di bawah.
+                bool clicked_is_hand_equip = clicked_data != null && clicked_data.equip_slot == EquipSlot.Hand;
+                bool selected_is_active_hand = selslot != null && selslot.index == active_hand_slot;
+
+                if (clicked_is_hand_equip || selected_is_active_hand)
+                {
+                    CancelSelection();
+                    selslot = null;
+                }
+
                 if (slot == active_hand_slot)
                 {
+                    // Kalau ada slot lain yang sedang dipilih (misal telur), klik ini cuma membatalkan pilihan itu
+                    if (selected_slot >= 0 && selected_slot != slot)
+                    {
+                        CancelSelection();
+                        return;
+                    }
+
                     InventoryData inv0 = GetInventory();
                     PlayerCharacter player0 = GetPlayer();
                     if (player0 != null && inv0 != null)
                     {
-                        player0.Inventory.UnequipItem(EquipSlot.Hand);
+                        InventoryItemData equipped_now = player0.EquipData.GetEquippedItem(EquipSlot.Hand);
+                        player0.EquipData.UnequipItem(EquipSlot.Hand);
                         inv0.UnreserveSlot(active_hand_slot);
+
+                        if (equipped_now != null && active_hand_slot >= 0)
+                        {
+                            inv0.AddItemAt(equipped_now.item_id, active_hand_slot, 1, equipped_now.durability, equipped_now.uid);
+                        }
                     }
                     active_hand_slot = -1;
                     active_hand_item = null;
+                    selected_slot = -1;
+                    RefreshPanel();
                     return;
                 }
 
@@ -205,7 +252,7 @@ namespace FarmingEngine
                     return;
                 }
 
-                ItemSlot islot = uislot as ItemSlot;
+                //ItemSlot islot = uislot as ItemSlot;
 
                 //Merge two slots
                 if (islot != null && selslot != null)
@@ -239,23 +286,29 @@ namespace FarmingEngine
                         InventoryItemData invdata_new = inv.GetInventoryItem(slot);
                         if (invdata_new != null)
                         {
-                            //Kembalikan alat lama (kalau ada) ke slot asalnya
                             InventoryItemData currently_equipped = player.EquipData.GetEquippedItem(EquipSlot.Hand);
+
                             if (currently_equipped != null)
                             {
-                                player.EquipData.UnequipItem(EquipSlot.Hand);
-                                inv.UnreserveSlot(active_hand_slot);
+                                // Cari slot asal alat lama: pakai active_hand_slot, kalau invalid pakai data tersimpan
+                                int old_slot = active_hand_slot;
+                                if (old_slot < 0)
+                                    old_slot = PlayerData.Get().GetCustomInt("hand_slot_idx_" + player.player_id);
 
-                                InventoryItemData target_check = inv.GetInventoryItem(active_hand_slot);
-                                bool slot_free = active_hand_slot >= 0 && (target_check == null || target_check.quantity <= 0);
+                                player.EquipData.UnequipItem(EquipSlot.Hand);
+                                if (old_slot >= 0)
+                                    inv.UnreserveSlot(old_slot);
+
+                                InventoryItemData target_check = old_slot >= 0 ? inv.GetInventoryItem(old_slot) : null;
+                                bool slot_free = old_slot >= 0 && (target_check == null || target_check.quantity <= 0);
 
                                 if (slot_free)
-                                    inv.AddItemAt(currently_equipped.item_id, active_hand_slot, 1, currently_equipped.durability, currently_equipped.uid);
+                                    inv.AddItemAt(currently_equipped.item_id, old_slot, 1, currently_equipped.durability, currently_equipped.uid);
                                 else
                                     inv.AddItem(currently_equipped.item_id, 1, currently_equipped.durability, currently_equipped.uid);
                             }
 
-                            //Equip item yang baru diklik
+                            // Equip item baru
                             inv.RemoveItemAt(slot, 1);
                             player.EquipData.EquipItem(EquipSlot.Hand, idata.id, invdata_new.durability, invdata_new.uid);
                             inv.ReserveSlot(slot);
@@ -438,10 +491,17 @@ namespace FarmingEngine
         //Dipakai buat restore active hand slot setelah load game (dipanggil dari InventoryPanel.InitPanel)
         public void RestoreActiveHandSlot(int slot, ItemData item)
         {
+            if (item == null || slot < 0)
+            {
+                active_hand_slot = -1;
+                active_hand_item = null;
+                return;
+            }
+
             active_hand_slot = slot;
             active_hand_item = item;
             InventoryData inv = GetInventory();
-            if (inv != null && slot >= 0)
+            if (inv != null)
                 inv.ReserveSlot(slot);
         }
 

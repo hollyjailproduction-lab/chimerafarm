@@ -1,0 +1,196 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Dialogue_en-US
+  m_EditorClassIdentifier: 
+  m_LocaleId:
+    m_Code: en-US
+  m_SharedData: {fileID: 11400000, guid: 73a1b1f8ebe528a4bab6e8999cdc3a9b, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 11416072347648
+    m_Localized: Wanna buy something my dear?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 346488398929920
+    m_Localized: Finish the tutorial first okay!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 349196233203712
+    m_Localized: Finally you wake up my dear
+    m_Metadata:
+      m_Items: []
+  - m_Id: 349350260629504
+    m_Localized: Now, now, stop those eyes from spinning, I know you have a million
+      questions, but let's tackle them one by one, okay
+    m_Metadata:
+      m_Items: []
+  - m_Id: 349464073068544
+    m_Localized: "The long and short of it? You\u2019ve been cast out."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 349484503523328
+    m_Localized: "Honestly, because of your antics, I\u2019ve had to pull quite a
+      few strings with those stuffy magic federations and the church councils..."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 349845414993920
+    m_Localized: "So, you\u2019d better be grateful for my help, wouldn\u2019t you?
+      Hahaha... ha..ha!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 349964126380032
+    m_Localized: Ehm
+    m_Metadata:
+      m_Items: []
+  - m_Id: 349965879599104
+    m_Localized: "But don't look so worried, I\u2019m the one who picked this place"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 349968836583424
+    m_Localized: " It\u2019s hidden well beyond the meddling sight of the federations
+      and those church authorities, so you can be as reckless as you like here without
+      fear."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 351044465844224
+    m_Localized: Oh! I almost forgot the introduction!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 351062392299520
+    m_Localized: Before we go any further, you can call me Wizzy, your supervisor
+      here
+    m_Metadata:
+      m_Items: []
+  - m_Id: 351077592457216
+    m_Localized: "Well, strictly speaking, I\u2019m more like a senior to you, but
+      I\u2019ve named this little device Wuzzy, so just stick with that, alright?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 351094738771968
+    m_Localized: Wait, before we get moving, move around a bit first!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 351625800572928
+    m_Localized: I want to see if you can actually walk and everything
+    m_Metadata:
+      m_Items: []
+  - m_Id: 351879304306688
+    m_Localized: "Phew, thank goodness you\u2019re alright"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 351971709018112
+    m_Localized: "If that\u2019s the case, let\u2019s get out of here"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 352012733505536
+    m_Localized: "it\u2019s way too stuffy in this room!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 353848852996096
+    m_Localized: Ahhh, the fresh air!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 353960467619840
+    m_Localized: "Honestly, I\u2019d rather spend my entire day out here than sitting
+      around staring at mountains of boring old paperwork!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 353971964207104
+    m_Localized: "Anyway, for now, I\u2019m going to show you how to farm"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 356921457500160
+    m_Localized: "Now take that hoe and your watering can, it\u2019s yours to use!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 356991787589632
+    m_Localized: Good, we're all set!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 357548745023488
+    m_Localized: Now, try gripping that watering can you just picked up
+    m_Metadata:
+      m_Items: []
+  - m_Id: 357880988426240
+    m_Localized: "Don't just stand there! Let\u2019s go grab some water from that
+      well over there"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358066003369984
+    m_Localized: We might as well fill up now so we don't have to keep running back
+      and forth later!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358779248959488
+    m_Localized: Alright, now just click on the well and your watering can will fill
+      up automatically
+    m_Metadata:
+      m_Items: []
+  - m_Id: 360949969051648
+    m_Localized: Now we lets head over to the gardening area
+    m_Metadata:
+      m_Items: []
+  - m_Id: 361013449842688
+    m_Localized: Eh? Why aren't we planting right here?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 361024384393216
+    m_Localized: "well, there\u2019s a small issue. It's just that you probably wouldn't
+      want to listen to me yapping on and on"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 361035650293760
+    m_Localized: Just biology and magic stuff
+    m_Metadata:
+      m_Items: []
+  - m_Id: 362278049275904
+    m_Localized: Now take your hoe and start tilling the ground in this garden patch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 362541279600640
+    m_Localized: Good! Now, plant the seeds I gave you right here
+    m_Metadata:
+      m_Items: []
+  - m_Id: 362697525813248
+    m_Localized: And now, use that water you gathered to give them a nice soak
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363804050317312
+    m_Localized: "Okay, I\u2019m going to grow the seeds for you now!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 363919859245056
+    m_Localized: Now... try to harvest them!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 364178622636032
+    m_Localized: Right, let's go over to my shop now
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365117546946560
+    m_Localized: Wow, those vegetables look so fresh!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365167618547712
+    m_Localized: Now, try selling your harvest and use the money to buy some more
+      seeds from my shop
+    m_Metadata:
+      m_Items: []
+  - m_Id: 365852917489664
+    m_Localized: And there! Now you're free to do whatever you want!
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

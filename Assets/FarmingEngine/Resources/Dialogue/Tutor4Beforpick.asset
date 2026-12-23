@@ -14,5 +14,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   lines:
   - speaker_name: Wizzy
-    text: Ok sebelum itu ambil sekop  sama penyiram tanaman dulu yh
+    text_key: Tutor4BeforePickL1
+    portrait: {fileID: 21300000, guid: f1e613fcd198012459a5ae02e6cc9391, type: 3}
+  - speaker_name: Wizzy
+    text_key: Tutor4BeforePickL2
+    portrait: {fileID: 21300000, guid: af935127c59fd3c4eb72e06cf12ad2c4, type: 3}
+  - speaker_name: Wizzy
+    text_key: Tutor4BeforePickL3
+    portrait: {fileID: 21300000, guid: f1e613fcd198012459a5ae02e6cc9391, type: 3}
+  - speaker_name: Wizzy
+    text_key: Tutor4BeforePickL4
     portrait: {fileID: 21300000, guid: f1e613fcd198012459a5ae02e6cc9391, type: 3}

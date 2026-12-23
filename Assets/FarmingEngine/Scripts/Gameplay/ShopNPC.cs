@@ -42,9 +42,25 @@ namespace FarmingEngine {
                 OpenShop(character);
         }
 
-        public void OpenShop(PlayerCharacter player)
+       public void OpenShop(PlayerCharacter player)
         {
             TutorialManager tm = TutorialManager.Get();
+
+            // JIKA TUTORIAL AKTIF, TAPI YANG DIKLIK BUKAN WIZZY, JANGAN BUKA TOKO!
+            if (tm != null && tm.IsTutorialShopStepActive() && !is_wizzy)
+            {
+                Debug.Log("NPC ini dikunci karena sedang dalam tutorial toko Wizzy.");
+                return; // Hentikan proses, toko NPC ini tidak akan terbuka
+            }
+
+            TheCamera.Get()?.FocusOn(transform, camera_local_offset, camera_look_height);
+
+            // Cek apakah ini Wizzy DAN tutorial step 7 sedang aktif
+            if (tm != null && is_wizzy && tm.IsTutorialShopStepActive())
+            {
+                tm.StartShopTutorial(player, () => ActuallyOpenShop(player));
+                return;
+            }
 
             // 1. CEK APAKAH TOKO DIKUNCI
             if (tm != null && !tm.is_tutorial_completed && !(is_wizzy && tm.IsTutorialShopStepActive()))

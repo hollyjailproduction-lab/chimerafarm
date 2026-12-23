@@ -2,6 +2,8 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using FarmingEngine;
+using UnityEngine.Localization;
+using UnityEngine.Localization.Settings;
 
 public class ConfirmSellPanel : MonoBehaviour
 {
@@ -13,10 +15,17 @@ public class ConfirmSellPanel : MonoBehaviour
     public Button yesButton;
     public Button noButton;
 
-    // Menyimpan data hewan sementara
+    [Header("Localization")]
+    public string messageTable = "UI";
+    public string messageKey = "ConfirmSellTxt";
+
     private AnimalLivestock targetAnimal;
     private int sellPrice;
     private PlayerCharacter currentPlayer;
+
+    // Simpan data untuk refresh saat bahasa berubah
+    private string currentAnimalName;
+    private bool isOpen;
 
     void Awake()
     {
@@ -24,46 +33,79 @@ public class ConfirmSellPanel : MonoBehaviour
         else Destroy(gameObject);
 
         if (panelRoot != null) panelRoot.SetActive(false);
-        
+
         yesButton.onClick.AddListener(OnConfirmSell);
         noButton.onClick.AddListener(OnCancelSell);
     }
 
-        public void ShowConfirmation(AnimalLivestock animal, int price, PlayerCharacter player)
+    void OnEnable()
+    {
+        LocalizationSettings.SelectedLocaleChanged += OnLocaleChanged;
+    }
+
+    void OnDisable()
+    {
+        LocalizationSettings.SelectedLocaleChanged -= OnLocaleChanged;
+    }
+
+    public void ShowConfirmation(AnimalLivestock animal, int price, PlayerCharacter player)
     {
         targetAnimal = animal;
         sellPrice = price;
         currentPlayer = player;
 
-        string animalName = animal.name; // Default: nama GameObject
+        string animalName = animal.name;
 
-        // Ambil komponen Character untuk mendapatkan nama dari Data
         Character charComp = animal.GetComponent<Character>();
         if (charComp != null && charComp.data != null)
+            animalName = charComp.data.title;
+
+        currentAnimalName = animalName;
+        isOpen = true;
+
+        RefreshMessage();
+        panelRoot.SetActive(true);
+    }
+
+    private void RefreshMessage()
+    {
+        if (messageText == null) return;
+
+        // Ambil localized string dengan argumen {0}, {1}
+        string localized = LocalizationSettings.StringDatabase.GetLocalizedString(
+            messageTable,
+            messageKey,
+            null, // Locale (null = pakai SelectedLocale)
+            FallbackBehavior.UseProjectSettings,
+            currentAnimalName,
+            sellPrice
+        );
+
+        // Fallback kalau key belum ada / tabel belum termuat
+        if (string.IsNullOrEmpty(localized) || localized == messageKey)
         {
-            animalName = charComp.data.title; // Misal: "Jackalope Adult"
+            localized = $"Apakah kamu yakin ingin menjual {currentAnimalName} seharga {sellPrice} gold?";
         }
 
-        // Mengubah teks
-        messageText.text = $"Apakah kamu yakin ingin menjual {animalName} seharga {price} gold?";
-        
-        panelRoot.SetActive(true);
+        messageText.text = localized;
+    }
+
+    private void OnLocaleChanged(Locale _)
+    {
+        if (isOpen && panelRoot != null && panelRoot.activeSelf)
+            RefreshMessage();
     }
 
     private void OnConfirmSell()
     {
         if (targetAnimal != null && currentPlayer != null)
         {
-            // 1. Beri Uang
             currentPlayer.SaveData.gold += sellPrice;
-            Debug.Log($"Berhasil menjual {targetAnimal.name} seharga {sellPrice} gold!");
 
-            // 2. Hapus dari Save File
             string animalUID = targetAnimal.GetUID();
             PlayerData.Get().RemoveCharacter(animalUID);
             PlayerData.Get().RemoveObject(animalUID);
 
-            // 3. Hancurkan Objek di Scene
             Destroy(targetAnimal.gameObject);
         }
 
@@ -79,6 +121,8 @@ public class ConfirmSellPanel : MonoBehaviour
     {
         targetAnimal = null;
         currentPlayer = null;
+        currentAnimalName = null;
+        isOpen = false;
         panelRoot.SetActive(false);
     }
 }

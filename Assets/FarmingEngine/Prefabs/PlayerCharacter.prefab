@@ -1745,7 +1745,7 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: ba72d7528c8336b468c65b37e7c0689c,
         type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1296590963946464209, guid: ba72d7528c8336b468c65b37e7c0689c,
         type: 3}
@@ -2813,7 +2813,7 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: ac7a1e38a38bfa94fa8f034ba372eb23,
         type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

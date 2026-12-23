@@ -14,42 +14,35 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   lines:
   - speaker_name: Wizzy
-    text: Ah, akhirnya kamu bangun juga
+    text_key: Tutor1L1
     portrait: {fileID: 21300000, guid: f1e613fcd198012459a5ae02e6cc9391, type: 3}
   - speaker_name: Wizzy
-    text: 'Hellow! Over here! '
+    text_key: Tutor1L2
     portrait: {fileID: 21300000, guid: af935127c59fd3c4eb72e06cf12ad2c4, type: 3}
   - speaker_name: Wizzy
-    text: Ok ok aku tau kamu punya banyak pertaanyaan, tapi biarkan aku menjawab
-      satu per satu, okay?
+    text_key: Tutor1L3
     portrait: {fileID: 21300000, guid: af935127c59fd3c4eb72e06cf12ad2c4, type: 3}
   - speaker_name: Wizzy
-    text: Yah intinya kamu di asingkan
+    text_key: Tutor1L4
     portrait: {fileID: 21300000, guid: af935127c59fd3c4eb72e06cf12ad2c4, type: 3}
   - speaker_name: Wizzy
-    text: Gara gara perbuatanmu aku jadi harus repot repot berurusan dengan federasi
-      sihir dan dewan gereja
-    portrait: {fileID: 21300000, guid: af935127c59fd3c4eb72e06cf12ad2c4, type: 3}
-  - speaker_name: Wizzy
-    text: "Pastikan kamu berterimakasih kepadaku ya. Hahaha\u2026ha..ha"
+    text_key: Tutor1L5
     portrait: {fileID: 21300000, guid: f1e613fcd198012459a5ae02e6cc9391, type: 3}
   - speaker_name: Wizzy
-    text: Ehm
+    text_key: Tutor1L6
     portrait: {fileID: 21300000, guid: af935127c59fd3c4eb72e06cf12ad2c4, type: 3}
   - speaker_name: Wizzy
-    text: Tapi tenang saja, aku yang memilih tempat ini
+    text_key: Tutor1L7
     portrait: {fileID: 21300000, guid: af935127c59fd3c4eb72e06cf12ad2c4, type: 3}
   - speaker_name: Wizzy
-    text: Tempat ini seharusnya diluar pantauan federasi sihir dan dewan gereja.
-      Jadi harusnya kamu aman melakukan apapun
+    text_key: Tutor1L8
     portrait: {fileID: 21300000, guid: af935127c59fd3c4eb72e06cf12ad2c4, type: 3}
   - speaker_name: Wizzy
-    text: oh ya aku lupa perkenalan
+    text_key: Tutor1L9
     portrait: {fileID: 21300000, guid: af935127c59fd3c4eb72e06cf12ad2c4, type: 3}
   - speaker_name: Wizzy
-    text: Sebelumnya perkenalkan namaku Wuzzy dan aku disini adalah pengawasmu
+    text_key: Tutor1L10
     portrait: {fileID: 21300000, guid: af935127c59fd3c4eb72e06cf12ad2c4, type: 3}
   - speaker_name: Wizzy
-    text: Yah sebenernya aku ini senior mu sih, tapi device ini kuberi nama Wuzzy,
-      jadi panggil aku wuzzy saja OK
+    text_key: Tutor1L11
     portrait: {fileID: 21300000, guid: af935127c59fd3c4eb72e06cf12ad2c4, type: 3}

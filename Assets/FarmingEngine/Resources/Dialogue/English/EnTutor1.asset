@@ -1,0 +1,57 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: af6c299a3fd487046bddf74dac3dab86, type: 3}
+  m_Name: EnTutor1
+  m_EditorClassIdentifier: 
+  lines:
+  - speaker_name: Wizzy
+    text: Ah, you finally wake up my dear
+    portrait: {fileID: 21300000, guid: f1e613fcd198012459a5ae02e6cc9391, type: 3}
+  - speaker_name: Wizzy
+    text: Hellow! Over here!
+    portrait: {fileID: 21300000, guid: af935127c59fd3c4eb72e06cf12ad2c4, type: 3}
+  - speaker_name: Wizzy
+    text: Now, now, stop those eyes from spinning, I know you have a million questions,
+      but let's tackle them one by one, okay
+    portrait: {fileID: 21300000, guid: af935127c59fd3c4eb72e06cf12ad2c4, type: 3}
+  - speaker_name: Wizzy
+    text: "The long and short of it? You\u2019ve been cast out"
+    portrait: {fileID: 21300000, guid: af935127c59fd3c4eb72e06cf12ad2c4, type: 3}
+  - speaker_name: Wizzy
+    text: "Honestly, because of your antics, I\u2019ve had to pull quite a few strings
+      with those stuffy magic federations and the church councils"
+    portrait: {fileID: 21300000, guid: af935127c59fd3c4eb72e06cf12ad2c4, type: 3}
+  - speaker_name: Wizzy
+    text: "So, you\u2019d better be grateful for my help, wouldn\u2019t you? Hahaha...
+      ha..ha!"
+    portrait: {fileID: 21300000, guid: f1e613fcd198012459a5ae02e6cc9391, type: 3}
+  - speaker_name: Wizzy
+    text: Ehm
+    portrait: {fileID: 21300000, guid: af935127c59fd3c4eb72e06cf12ad2c4, type: 3}
+  - speaker_name: Wizzy
+    text: "But don't look so worried, I\u2019m the one who picked this place"
+    portrait: {fileID: 21300000, guid: af935127c59fd3c4eb72e06cf12ad2c4, type: 3}
+  - speaker_name: Wizzy
+    text: "It\u2019s hidden well beyond the meddling sight of the federations and
+      those church authorities, so you can be as reckless as you like here without
+      fear"
+    portrait: {fileID: 21300000, guid: af935127c59fd3c4eb72e06cf12ad2c4, type: 3}
+  - speaker_name: Wizzy
+    text: Oh! I almost forgot the introduction
+    portrait: {fileID: 21300000, guid: af935127c59fd3c4eb72e06cf12ad2c4, type: 3}
+  - speaker_name: Wizzy
+    text: Before we go any further, you can call me Wizzy
+    portrait: {fileID: 21300000, guid: af935127c59fd3c4eb72e06cf12ad2c4, type: 3}
+  - speaker_name: Wizzy
+    text: Yah sebenernya aku ini senior mu sih, tapi device ini kuberi nama Wuzzy,
+      jadi panggil aku wuzzy saja OK
+    portrait: {fileID: 21300000, guid: af935127c59fd3c4eb72e06cf12ad2c4, type: 3}

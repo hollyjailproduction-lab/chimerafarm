@@ -45,6 +45,12 @@ namespace FarmingEngine
             reserved_slots.Remove(slot); 
         }
 
+        public void UnreserveAll()
+        {
+            if (reserved_slots != null)
+                reserved_slots.Clear();
+        }
+
         public bool IsSlotReserved(int slot) 
         { 
             return reserved_slots != null && reserved_slots.Contains(slot); 

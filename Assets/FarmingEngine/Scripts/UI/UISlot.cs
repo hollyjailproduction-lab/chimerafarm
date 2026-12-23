@@ -69,7 +69,7 @@ namespace FarmingEngine
         {
             if (button != null)
             {
-                button.onClick.AddListener(ClickSlot);
+                //button.onClick.AddListener(ClickSlot);
             }
         }
 
